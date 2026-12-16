@@ -5,8 +5,8 @@
 import 'dart:ui' as ui show BoxHeightStyle, BoxWidthStyle;
 
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:reactive_forms/reactive_forms.dart';
 
 /// A [ReactiveTextField] that contains a [TextField].
@@ -19,13 +19,8 @@ import 'package:reactive_forms/reactive_forms.dart';
 class ReactiveTextField<T> extends ReactiveFormField<T, String> {
   final TextEditingController? _textController;
 
-  static Widget _defaultContextMenuBuilder(
-    BuildContext context,
-    EditableTextState editableTextState,
-  ) {
-    return AdaptiveTextSelectionToolbar.editableText(
-      editableTextState: editableTextState,
-    );
+  static Widget _defaultContextMenuBuilder(BuildContext context, EditableTextState editableTextState) {
+    return AdaptiveTextSelectionToolbar.editableText(editableTextState: editableTextState);
   }
 
   /// Creates a [ReactiveTextField] that contains a [TextField].
@@ -111,8 +106,7 @@ class ReactiveTextField<T> extends ReactiveFormField<T, String> {
     TextAlignVertical? textAlignVertical,
     bool autofocus = false,
     bool readOnly = false,
-    EditableTextContextMenuBuilder? contextMenuBuilder =
-        _defaultContextMenuBuilder,
+    EditableTextContextMenuBuilder? contextMenuBuilder = _defaultContextMenuBuilder,
     bool? showCursor,
     bool obscureText = false,
     String obscuringCharacter = '•',
@@ -142,8 +136,7 @@ class ReactiveTextField<T> extends ReactiveFormField<T, String> {
     DragStartBehavior dragStartBehavior = DragStartBehavior.start,
     AppPrivateCommandCallback? onAppPrivateCommand,
     String? restorationId,
-    bool stylusHandwritingEnabled =
-        EditableText.defaultStylusHandwritingEnabled,
+    bool stylusHandwritingEnabled = EditableText.defaultStylusHandwritingEnabled,
     ScrollController? scrollController,
     TextSelectionControls? selectionControls,
     ui.BoxHeightStyle selectionHeightStyle = ui.BoxHeightStyle.tight,
@@ -169,17 +162,13 @@ class ReactiveTextField<T> extends ReactiveFormField<T, String> {
        super(
          builder: (ReactiveFormFieldState<T, String> field) {
            final state = field as _ReactiveTextFieldState<T>;
-           final effectiveDecoration = decoration.applyDefaults(
-             Theme.of(state.context).inputDecorationTheme,
-           );
+           final effectiveDecoration = decoration.applyDefaults(Theme.of(state.context).inputDecorationTheme);
 
            return TextField(
              groupId: groupId,
              controller: state._textController,
              focusNode: state.focusNode,
-             decoration: effectiveDecoration.copyWith(
-               errorText: state.errorText,
-             ),
+             decoration: effectiveDecoration.copyWith(errorText: state.errorText),
              keyboardType: keyboardType,
              textInputAction: textInputAction,
              style: style,
@@ -194,16 +183,8 @@ class ReactiveTextField<T> extends ReactiveFormField<T, String> {
              showCursor: showCursor,
              obscureText: obscureText,
              autocorrect: autocorrect,
-             smartDashesType:
-                 smartDashesType ??
-                 (obscureText
-                     ? SmartDashesType.disabled
-                     : SmartDashesType.enabled),
-             smartQuotesType:
-                 smartQuotesType ??
-                 (obscureText
-                     ? SmartQuotesType.disabled
-                     : SmartQuotesType.enabled),
+             smartDashesType: smartDashesType ?? (obscureText ? SmartDashesType.disabled : SmartDashesType.enabled),
+             smartQuotesType: smartQuotesType ?? (obscureText ? SmartQuotesType.disabled : SmartQuotesType.enabled),
              enableSuggestions: enableSuggestions,
              maxLengthEnforcement: maxLengthEnforcement,
              maxLines: maxLines,
@@ -237,12 +218,8 @@ class ReactiveTextField<T> extends ReactiveFormField<T, String> {
              clipBehavior: clipBehavior,
              enableIMEPersonalizedLearning: enableIMEPersonalizedLearning,
              onTap: onTap != null ? () => onTap(field.control) : null,
-             onSubmitted:
-                 onSubmitted != null ? (_) => onSubmitted(field.control) : null,
-             onEditingComplete:
-                 onEditingComplete != null
-                     ? () => onEditingComplete.call(field.control)
-                     : null,
+             onSubmitted: onSubmitted != null ? (_) => onSubmitted(field.control) : null,
+             onEditingComplete: onEditingComplete != null ? () => onEditingComplete.call(field.control) : null,
              onChanged: (value) {
                field.didChange(value);
                onChanged?.call(field.control);
@@ -262,12 +239,10 @@ class ReactiveTextField<T> extends ReactiveFormField<T, String> {
        );
 
   @override
-  ReactiveFormFieldState<T, String> createState() =>
-      _ReactiveTextFieldState<T>();
+  ReactiveFormFieldState<T, String> createState() => _ReactiveTextFieldState<T>();
 }
 
-class _ReactiveTextFieldState<T>
-    extends ReactiveFocusableFormFieldState<T, String> {
+class _ReactiveTextFieldState<T> extends ReactiveFocusableFormFieldState<T, String> {
   late TextEditingController _textController;
 
   @override
@@ -307,9 +282,7 @@ class _ReactiveTextFieldState<T>
     final initialValue = value;
     final currentWidget = widget as ReactiveTextField<T>;
     _textController =
-        (currentWidget._textController != null)
-            ? currentWidget._textController!
-            : TextEditingController();
+        (currentWidget._textController != null) ? currentWidget._textController! : TextEditingController();
     _textController.text = initialValue == null ? '' : initialValue.toString();
   }
 

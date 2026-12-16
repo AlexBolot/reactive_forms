@@ -26,8 +26,7 @@ abstract class AbstractControl<T> {
   final _valueChanges = StreamController<T?>.broadcast();
   final _touchChanges = StreamController<bool>.broadcast();
   final List<Validator<dynamic>> _validators = <Validator<dynamic>>[];
-  final List<AsyncValidator<dynamic>> _asyncValidators =
-      <AsyncValidator<dynamic>>[];
+  final List<AsyncValidator<dynamic>> _asyncValidators = <AsyncValidator<dynamic>>[];
 
   StreamSubscription<Map<String, dynamic>?>? _asyncValidationSubscription;
   final Map<String, dynamic> _errors = <String, dynamic>{};
@@ -49,9 +48,7 @@ abstract class AbstractControl<T> {
   /// future major version.
   ///
   /// Async validators debounce time in milliseconds.
-  @Deprecated(
-    "Use [Validators.debounced] to specify a debounce time for individual asynchronous validators.",
-  )
+  @Deprecated("Use [Validators.debounced] to specify a debounce time for individual asynchronous validators.")
   final int _asyncValidatorsDebounceTime;
 
   bool _touched;
@@ -61,18 +58,15 @@ abstract class AbstractControl<T> {
   AbstractControl({
     List<Validator<dynamic>> validators = const [],
     List<AsyncValidator<dynamic>> asyncValidators = const [],
-    @Deprecated(
-      "Use [Validators.debounced] to specify a debounce time for individual asynchronous validators.",
-    )
+    @Deprecated("Use [Validators.debounced] to specify a debounce time for individual asynchronous validators.")
     /// **DEPRECATED**: Use [Validators.debounced] to specify a debounce time for
     /// individual asynchronous validators. This property will be removed in a
     /// future major version.
     int asyncValidatorsDebounceTime = 250,
     bool disabled = false,
-    bool touched = false,
+    this._touched = false,
   }) : assert(asyncValidatorsDebounceTime >= 0),
        _asyncValidatorsDebounceTime = asyncValidatorsDebounceTime,
-       _touched = touched,
        _initialDisabled = disabled,
        _status = disabled ? ControlStatus.disabled : ControlStatus.valid {
     setValidators(validators);
@@ -143,11 +137,7 @@ abstract class AbstractControl<T> {
   }
 
   /// Empties out the sync validator list.
-  void clearValidators({
-    bool autoValidate = false,
-    bool updateParent = true,
-    bool emitEvent = true,
-  }) {
+  void clearValidators({bool autoValidate = false, bool updateParent = true, bool emitEvent = true}) {
     _validators.clear();
 
     if (autoValidate) {
@@ -159,8 +149,7 @@ abstract class AbstractControl<T> {
   ///
   /// In [FormGroup] these come in handy when you want to perform validation
   /// that considers the value of more than one child control.
-  List<AsyncValidator<dynamic>> get asyncValidators =>
-      UnmodifiableListView(_asyncValidators);
+  List<AsyncValidator<dynamic>> get asyncValidators => UnmodifiableListView(_asyncValidators);
 
   /// Sets the async [validators] that are active on this control. Calling this
   /// overwrites any existing async validators.
@@ -242,8 +231,7 @@ abstract class AbstractControl<T> {
   bool get enabled => !disabled;
 
   /// True whether the control has validation errors.
-  bool get hasErrors =>
-      _errors.isNotEmpty || anyControls((control) => control.hasErrors);
+  bool get hasErrors => _errors.isNotEmpty || anyControls((control) => control.hasErrors);
 
   /// The validation status of the control.
   ///
@@ -458,7 +446,7 @@ abstract class AbstractControl<T> {
     _status = ControlStatus.pending;
 
     if (emitEvent) {
-      this._statusChanges.add(_status);
+      _statusChanges.add(_status);
     }
 
     if (updateParent) {
@@ -560,13 +548,7 @@ abstract class AbstractControl<T> {
   /// print(array.value); // output: ['name', 'last name']
   ///
   /// ```
-  void reset({
-    T? value,
-    bool updateParent = true,
-    bool emitEvent = true,
-    bool removeFocus = false,
-    bool? disabled,
-  }) {
+  void reset({T? value, bool updateParent = true, bool emitEvent = true, bool removeFocus = false, bool? disabled}) {
     markAsPristine(updateParent: updateParent);
     markAsUntouched(updateParent: updateParent);
 
@@ -660,8 +642,7 @@ abstract class AbstractControl<T> {
   }
 
   void _setInitialStatus() {
-    _status =
-        allControlsDisabled() ? ControlStatus.disabled : ControlStatus.valid;
+    _status = allControlsDisabled() ? ControlStatus.disabled : ControlStatus.valid;
   }
 
   void _updateAncestors(bool updateParent) {
@@ -683,10 +664,7 @@ abstract class AbstractControl<T> {
   /// When [emitEvent] is true or not supplied (the default), both the
   /// *statusChanges* and *valueChanges* emit events with the latest status
   /// and value when the control is reset. When false, no events are emitted.
-  void updateValueAndValidity({
-    bool updateParent = true,
-    bool emitEvent = true,
-  }) {
+  void updateValueAndValidity({bool updateParent = true, bool emitEvent = true}) {
     _setInitialStatus();
     _updateValue();
     if (enabled) {
@@ -719,13 +697,9 @@ abstract class AbstractControl<T> {
 
     markAsPending(emitEvent: true);
 
-    final debouncedValidators = _asyncValidators
-        .whereType<DebouncedAsyncValidator>()
-        .map((v) => v.validate(this));
+    final debouncedValidators = _asyncValidators.whereType<DebouncedAsyncValidator>().map((v) => v.validate(this));
 
-    final regularValidators = _asyncValidators.where(
-      (v) => v is! DebouncedAsyncValidator,
-    );
+    final regularValidators = _asyncValidators.where((v) => v is! DebouncedAsyncValidator);
 
     final allValidators = <Future<Map<String, dynamic>?>>[];
     allValidators.addAll(debouncedValidators);
@@ -736,16 +710,12 @@ abstract class AbstractControl<T> {
       final completer = Completer<List<Map<String, dynamic>?>>();
       _debounceTimer = Timer(
         Duration(milliseconds: _asyncValidatorsDebounceTime),
-        () => completer.complete(
-          Future.wait(regularValidators.map((v) => v.validate(this))),
-        ),
+        () => completer.complete(Future.wait(regularValidators.map((v) => v.validate(this)))),
       );
       allValidators.add(
         completer.future.then(
-          (errors) => errors.fold<Map<String, dynamic>>(
-            {},
-            (previousValue, element) => previousValue..addAll(element ?? {}),
-          ),
+          (errors) =>
+              errors.fold<Map<String, dynamic>>({}, (previousValue, element) => previousValue..addAll(element ?? {})),
         ),
       );
     }
@@ -886,9 +856,7 @@ class FormControl<T> extends AbstractControl<T> {
     bool nonNullable = true,
     super.validators,
     super.asyncValidators,
-    @Deprecated(
-      "Use [Validators.debounced] to specify a debounce time for individual asynchronous validators.",
-    )
+    @Deprecated("Use [Validators.debounced] to specify a debounce time for individual asynchronous validators.")
     /// **DEPRECATED**: Use [Validators.debounced] to specify a debounce time for
     /// individual asynchronous validators. This property will be removed in a
     /// future major version.
@@ -1140,11 +1108,7 @@ class FormControl<T> extends AbstractControl<T> {
   /// *statusChanges* and *valueChanges* emit events with the latest status
   /// and value when the control is reset. When false, no events are emitted.
   @override
-  void updateValue(
-    T? value, {
-    bool updateParent = true,
-    bool emitEvent = true,
-  }) {
+  void updateValue(T? value, {bool updateParent = true, bool emitEvent = true}) {
     if (_value != value) {
       _value = value;
 
@@ -1172,8 +1136,7 @@ class FormControl<T> extends AbstractControl<T> {
   }
 
   @override
-  void forEachChild(void Function(AbstractControl<dynamic>) callback) =>
-      <AbstractControl<dynamic>>[];
+  void forEachChild(void Function(AbstractControl<dynamic>) callback) => <AbstractControl<dynamic>>[];
 
   @override
   bool anyControls(bool Function(AbstractControl<dynamic>) condition) => false;
@@ -1186,15 +1149,9 @@ class FormControl<T> extends AbstractControl<T> {
 /// Its provides methods for get a control by name and a [Listenable]
 /// that emits events each time you add or remove a control to the collection.
 abstract class FormControlCollection<T> extends AbstractControl<T> {
-  FormControlCollection({
-    super.validators,
-    super.asyncValidators,
-    super.asyncValidatorsDebounceTime,
-    super.disabled,
-  });
+  FormControlCollection({super.validators, super.asyncValidators, super.asyncValidatorsDebounceTime, super.disabled});
 
-  final _collectionChanges =
-      StreamController<List<AbstractControl<Object?>>>.broadcast();
+  final _collectionChanges = StreamController<List<AbstractControl<Object?>>>.broadcast();
 
   /// Retrieves a child control given the control's [name] or path.
   ///
@@ -1216,8 +1173,7 @@ abstract class FormControlCollection<T> extends AbstractControl<T> {
   T get rawValue;
 
   /// Emits when a control is added or removed from collection.
-  Stream<List<AbstractControl<Object?>>> get collectionChanges =>
-      _collectionChanges.stream;
+  Stream<List<AbstractControl<Object?>>> get collectionChanges => _collectionChanges.stream;
 
   /// Close stream that emit collection change events
   void closeCollectionEvents() {
@@ -1366,14 +1322,13 @@ class FormGroup extends FormControlCollection<Map<String, Object?>> {
   ///
   /// Retrieves all values regardless of disabled status.
   @override
-  Map<String, Object?> get rawValue =>
-      _controls.map<String, Object?>((key, control) {
-        if (control is FormControlCollection<dynamic>) {
-          return MapEntry(key, control.rawValue);
-        }
+  Map<String, Object?> get rawValue => _controls.map<String, Object?>((key, control) {
+    if (control is FormControlCollection<dynamic>) {
+      return MapEntry(key, control.rawValue);
+    }
 
-        return MapEntry(key, control.value);
-      });
+    return MapEntry(key, control.value);
+  });
 
   @override
   bool contains(String name) {
@@ -1426,8 +1381,7 @@ class FormGroup extends FormControlCollection<Map<String, Object?>> {
   /// Gets the collection of child controls.
   ///
   /// The key for each child is the name under which it is registered.
-  Map<String, AbstractControl<Object?>> get controls =>
-      Map<String, AbstractControl<Object?>>.unmodifiable(_controls);
+  Map<String, AbstractControl<Object?>> get controls => Map<String, AbstractControl<Object?>>.unmodifiable(_controls);
 
   /// Reduce the value of the group as a key-value pair for each control
   /// in the group.
@@ -1570,19 +1524,11 @@ class FormGroup extends FormControlCollection<Map<String, Object?>> {
   /// print(form.value); // outputs: { first: 'John', last: 'Doe' }
   /// ```
   @override
-  void updateValue(
-    Map<String, Object?>? value, {
-    bool updateParent = true,
-    bool emitEvent = true,
-  }) {
+  void updateValue(Map<String, Object?>? value, {bool updateParent = true, bool emitEvent = true}) {
     value ??= {};
 
     for (final key in _controls.keys) {
-      _controls[key]!.updateValue(
-        value[key],
-        updateParent: false,
-        emitEvent: emitEvent,
-      );
+      _controls[key]!.updateValue(value[key], updateParent: false, emitEvent: emitEvent);
     }
 
     updateValueAndValidity(updateParent: updateParent, emitEvent: emitEvent);
@@ -1619,18 +1565,10 @@ class FormGroup extends FormControlCollection<Map<String, Object?>> {
   /// print(form.value); // outputs: {name: 'Doe', email: 'john@email.com'}
   /// ```
   @override
-  void patchValue(
-    Map<String, Object?>? value, {
-    bool updateParent = true,
-    bool emitEvent = true,
-  }) {
+  void patchValue(Map<String, Object?>? value, {bool updateParent = true, bool emitEvent = true}) {
     value?.forEach((name, value) {
       if (_controls.containsKey(name)) {
-        _controls[name]!.patchValue(
-          value,
-          updateParent: false,
-          emitEvent: emitEvent,
-        );
+        _controls[name]!.patchValue(value, updateParent: false, emitEvent: emitEvent);
       }
     });
 
@@ -1663,10 +1601,7 @@ class FormGroup extends FormControlCollection<Map<String, Object?>> {
   /// print(form.value);  // output: {first: 'name', last: 'last name'}
   /// print(form.control('first').disabled);  // output: true
   /// ```
-  void resetState(
-    Map<String, ControlState<Object>> state, {
-    bool removeFocus = false,
-  }) {
+  void resetState(Map<String, ControlState<Object>> state, {bool removeFocus = false}) {
     if (state.isEmpty) {
       reset(removeFocus: removeFocus);
     } else {
@@ -1711,9 +1646,7 @@ class FormGroup extends FormControlCollection<Map<String, Object?>> {
   @override
   void focus([String name = '']) {
     if (name.isNotEmpty) {
-      final control = findControlInCollection(
-        name.split(_controlNameDelimiter),
-      );
+      final control = findControlInCollection(name.split(_controlNameDelimiter));
       if (control != null) {
         control.focus();
       }
@@ -1731,11 +1664,7 @@ class FormGroup extends FormControlCollection<Map<String, Object?>> {
   /// When [emitEvent] is true or not supplied (the default), both the
   /// *statusChanges* and *valueChanges* emit events with the latest status
   /// and value when the control is reset. When false, no events are emitted.
-  void removeControl(
-    String name, {
-    bool updateParent = true,
-    bool emitEvent = true,
-  }) {
+  void removeControl(String name, {bool updateParent = true, bool emitEvent = true}) {
     if (!_controls.containsKey(name)) {
       throw FormControlNotFoundException(controlName: name);
     }
@@ -1753,14 +1682,11 @@ class FormGroup extends FormControlCollection<Map<String, Object?>> {
 
   @override
   bool anyControls(bool Function(AbstractControl<dynamic>) condition) {
-    return _controls.values.any(
-      (control) => control.enabled && condition(control),
-    );
+    return _controls.values.any((control) => control.enabled && condition(control));
   }
 
   @override
-  AbstractControl<dynamic>? findControl(String path) =>
-      findControlInCollection(path.split(_controlNameDelimiter));
+  AbstractControl<dynamic>? findControl(String path) => findControlInCollection(path.split(_controlNameDelimiter));
 }
 
 /// A FormArray aggregates the values of each child FormControl into an array.
@@ -1824,21 +1750,19 @@ class FormArray<T> extends FormControlCollection<List<T?>> {
   }
 
   /// Gets the list of child controls.
-  List<AbstractControl<T>> get controls =>
-      List<AbstractControl<T>>.unmodifiable(_controls);
+  List<AbstractControl<T>> get controls => List<AbstractControl<T>>.unmodifiable(_controls);
 
   /// Gets the value of the [FormArray], including any disabled controls.
   ///
   /// Retrieves all values regardless of disabled status.
   @override
-  List<T?> get rawValue =>
-      _controls.map<T?>((control) {
-        if (control is FormControlCollection<T?>) {
-          return (control as FormControlCollection<T?>).rawValue;
-        }
+  List<T?> get rawValue => _controls.map<T?>((control) {
+    if (control is FormControlCollection<T?>) {
+      return (control as FormControlCollection<T?>).rawValue;
+    }
 
-        return control.value;
-      }).toList();
+    return control.value;
+  }).toList();
 
   /// Sets the value of the [FormArray].
   ///
@@ -1913,12 +1837,7 @@ class FormArray<T> extends FormControlCollection<List<T?>> {
   /// When [emitEvent] is true or not supplied (the default), both the
   /// *statusChanges* and *valueChanges* emit events with the latest status
   /// and value when the control is reset. When false, no events are emitted.
-  void insert(
-    int index,
-    AbstractControl<T> control, {
-    bool updateParent = true,
-    bool emitEvent = true,
-  }) {
+  void insert(int index, AbstractControl<T> control, {bool updateParent = true, bool emitEvent = true}) {
     _controls.insert(index, control);
     control.parent = this;
 
@@ -1938,11 +1857,7 @@ class FormArray<T> extends FormControlCollection<List<T?>> {
   /// When [emitEvent] is true or not supplied (the default), both the
   /// *statusChanges* and *valueChanges* emit events with the latest status
   /// and value when the control is reset. When false, no events are emitted.
-  void add(
-    AbstractControl<T> control, {
-    bool updateParent = true,
-    bool emitEvent = true,
-  }) {
+  void add(AbstractControl<T> control, {bool updateParent = true, bool emitEvent = true}) {
     addAll([control], emitEvent: emitEvent, updateParent: updateParent);
   }
 
@@ -1955,11 +1870,7 @@ class FormArray<T> extends FormControlCollection<List<T?>> {
   /// When [emitEvent] is true or not supplied (the default), both the
   /// *statusChanges* and *valueChanges* emit events with the latest status
   /// and value when the control is reset. When false, no events are emitted.
-  void addAll(
-    List<AbstractControl<T>> controls, {
-    bool updateParent = true,
-    bool emitEvent = true,
-  }) {
+  void addAll(List<AbstractControl<T>> controls, {bool updateParent = true, bool emitEvent = true}) {
     _controls.addAll(controls);
     for (final control in controls) {
       control.parent = this;
@@ -1980,11 +1891,7 @@ class FormArray<T> extends FormControlCollection<List<T?>> {
   /// When [emitEvent] is true or not supplied (the default), both the
   /// *statusChanges* and *valueChanges* emit events with the latest status
   /// and value when the control is reset. When false, no events are emitted.
-  AbstractControl<T> removeAt(
-    int index, {
-    bool emitEvent = true,
-    bool updateParent = true,
-  }) {
+  AbstractControl<T> removeAt(int index, {bool emitEvent = true, bool updateParent = true}) {
     final removedControl = _controls.removeAt(index);
     removedControl.parent = null;
     updateValueAndValidity(emitEvent: emitEvent, updateParent: updateParent);
@@ -2028,11 +1935,7 @@ class FormArray<T> extends FormControlCollection<List<T?>> {
   /// print(array.value) // outputs: ['John']
   /// print(array.controls.length) // outputs: 1
   /// ```
-  void remove(
-    AbstractControl<T> control, {
-    bool emitEvent = true,
-    bool updateParent = true,
-  }) {
+  void remove(AbstractControl<T> control, {bool emitEvent = true, bool updateParent = true}) {
     final index = _controls.indexOf(control);
     if (index == -1) {
       throw FormControlNotFoundException();
@@ -2212,30 +2115,21 @@ class FormArray<T> extends FormControlCollection<List<T?>> {
   /// print(array.value); // outputs: ['John', 'Doe']
   /// ```
   @override
-  void updateValue(
-    List<T?>? value, {
-    bool updateParent = true,
-    bool emitEvent = true,
-  }) {
+  void updateValue(List<T?>? value, {bool updateParent = true, bool emitEvent = true}) {
     for (var i = 0; i < _controls.length; i++) {
       if (value == null || i < value.length) {
-        _controls[i].updateValue(
-          value?.elementAt(i),
-          updateParent: false,
-          emitEvent: emitEvent,
-        );
+        _controls[i].updateValue(value?.elementAt(i), updateParent: false, emitEvent: emitEvent);
       }
     }
 
     if (value != null && value.length > _controls.length) {
-      final newControls =
-          value
-              .toList()
-              .asMap()
-              .entries
-              .where((entry) => entry.key >= _controls.length)
-              .map((entry) => FormControl<T>(value: entry.value))
-              .toList();
+      final newControls = value
+          .toList()
+          .asMap()
+          .entries
+          .where((entry) => entry.key >= _controls.length)
+          .map((entry) => FormControl<T>(value: entry.value))
+          .toList();
 
       addAll(newControls, updateParent: updateParent, emitEvent: emitEvent);
     } else {
@@ -2293,22 +2187,14 @@ class FormArray<T> extends FormControlCollection<List<T?>> {
   /// print(array.value); // outputs: [3, 4]
   /// ```
   @override
-  void patchValue(
-    List<T?>? value, {
-    bool updateParent = true,
-    bool emitEvent = true,
-  }) {
+  void patchValue(List<T?>? value, {bool updateParent = true, bool emitEvent = true}) {
     if (value == null) {
       return;
     }
 
     for (var i = 0; i < value.length; i++) {
       if (i < _controls.length) {
-        _controls[i].patchValue(
-          value[i] as T,
-          updateParent: false,
-          emitEvent: emitEvent,
-        );
+        _controls[i].patchValue(value[i] as T, updateParent: false, emitEvent: emitEvent);
       }
     }
 
@@ -2381,9 +2267,7 @@ class FormArray<T> extends FormControlCollection<List<T?>> {
   @override
   void focus([String name = '']) {
     if (name.isNotEmpty) {
-      final control = findControlInCollection(
-        name.split(_controlNameDelimiter),
-      );
+      final control = findControlInCollection(name.split(_controlNameDelimiter));
       if (control != null) {
         control.focus();
       }
@@ -2393,8 +2277,7 @@ class FormArray<T> extends FormControlCollection<List<T?>> {
   }
 
   @override
-  void forEachChild(void Function(AbstractControl<dynamic>) callback) =>
-      _controls.forEach(callback);
+  void forEachChild(void Function(AbstractControl<dynamic>) callback) => _controls.forEach(callback);
 
   @override
   bool anyControls(bool Function(AbstractControl<dynamic>) condition) {
@@ -2402,6 +2285,5 @@ class FormArray<T> extends FormControlCollection<List<T?>> {
   }
 
   @override
-  AbstractControl<dynamic>? findControl(String path) =>
-      findControlInCollection(path.split(_controlNameDelimiter));
+  AbstractControl<dynamic>? findControl(String path) => findControlInCollection(path.split(_controlNameDelimiter));
 }

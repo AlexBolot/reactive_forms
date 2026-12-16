@@ -2,7 +2,7 @@
 // Use of this source code is governed by the MIT license that can be
 // found in the LICENSE file.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:reactive_forms/reactive_forms.dart';
 
 /// A builder that builds a widget responsible to decide when to show
@@ -14,11 +14,7 @@ import 'package:reactive_forms/reactive_forms.dart';
 ///
 /// See also [ReactiveTimePickerDelegate].
 typedef ReactiveTimePickerBuilder =
-    Widget Function(
-      BuildContext context,
-      ReactiveTimePickerDelegate picker,
-      Widget? child,
-    );
+    Widget Function(BuildContext context, ReactiveTimePickerDelegate picker, Widget? child);
 
 /// This is a convenience widget that wraps the function
 /// [showTimePicker] in a [ReactiveTimePicker].
@@ -126,13 +122,11 @@ class ReactiveTimePicker extends ReactiveFormField<TimeOfDay, TimeOfDay> {
        );
 
   @override
-  ReactiveFormFieldState<TimeOfDay, TimeOfDay> createState() =>
-      ReactiveFormFieldState<TimeOfDay, TimeOfDay>();
+  ReactiveFormFieldState<TimeOfDay, TimeOfDay> createState() => ReactiveFormFieldState<TimeOfDay, TimeOfDay>();
 }
 
 /// Definition of the function responsible for show the time picker.
-typedef _ShowTimePickerCallback =
-    void Function(ReactiveFormFieldState<TimeOfDay, TimeOfDay> field);
+typedef _ShowTimePickerCallback = void Function(ReactiveFormFieldState<TimeOfDay, TimeOfDay> field);
 
 /// This class is responsible of showing the picker dialog.
 ///

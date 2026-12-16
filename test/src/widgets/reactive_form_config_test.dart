@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:reactive_forms/reactive_forms.dart';
 
 void main() {
@@ -22,9 +22,7 @@ void main() {
               child: ReactiveTextField<String>(
                 formControlName: 'requiredField',
                 showErrors: (_) => true,
-                validationMessages: {
-                  ValidationMessage.required: (_) => expectedErrorText,
-                },
+                validationMessages: {ValidationMessage.required: (_) => expectedErrorText},
               ),
             ),
           ),
@@ -54,17 +52,12 @@ void main() {
       // And: a global definition for required validation message
       final expectedErrorText = 'Field is mandatory';
       final widget = ReactiveFormConfig(
-        validationMessages: {
-          ValidationMessage.required: (_) => expectedErrorText,
-        },
+        validationMessages: {ValidationMessage.required: (_) => expectedErrorText},
         child: MaterialApp(
           home: Material(
             child: ReactiveForm(
               formGroup: form,
-              child: ReactiveTextField<String>(
-                formControlName: 'requiredField',
-                showErrors: (_) => true,
-              ),
+              child: ReactiveTextField<String>(formControlName: 'requiredField', showErrors: (_) => true),
             ),
           ),
         ),
@@ -84,9 +77,7 @@ void main() {
       );
     });
 
-    testWidgets('No local either global validation messages', (
-      WidgetTester tester,
-    ) async {
+    testWidgets('No local either global validation messages', (WidgetTester tester) async {
       // Given: an invalid form with a required field
       final form = FormGroup({
         'requiredField': FormControl<String>(validators: [Validators.required]),
@@ -95,9 +86,7 @@ void main() {
       // And: a global and widget level definition for another error different
       // from required validation message
       final widget = ReactiveFormConfig(
-        validationMessages: {
-          ValidationMessage.minLength: (_) => ValidationMessage.minLength,
-        },
+        validationMessages: {ValidationMessage.minLength: (_) => ValidationMessage.minLength},
         child: MaterialApp(
           home: Material(
             child: ReactiveForm(
@@ -105,10 +94,7 @@ void main() {
               child: ReactiveTextField<String>(
                 formControlName: 'requiredField',
                 showErrors: (_) => true,
-                validationMessages: {
-                  ValidationMessage.maxLength:
-                      (_) => ValidationMessage.maxLength,
-                },
+                validationMessages: {ValidationMessage.maxLength: (_) => ValidationMessage.maxLength},
               ),
             ),
           ),
@@ -132,16 +118,10 @@ void main() {
 
     testWidgets('Config should notify update', (WidgetTester tester) async {
       // Given: an old ReactiveFormConfig.
-      final oldConfig = ReactiveFormConfig(
-        validationMessages: {},
-        child: Container(),
-      );
+      final oldConfig = ReactiveFormConfig(validationMessages: {}, child: Container());
 
       // And: a new ReactiveFormConfig.
-      final newConfig = ReactiveFormConfig(
-        validationMessages: {},
-        child: Container(),
-      );
+      final newConfig = ReactiveFormConfig(validationMessages: {}, child: Container());
 
       // Expect: new config shoud notify update
       final shouldNotify = newConfig.updateShouldNotify(oldConfig);

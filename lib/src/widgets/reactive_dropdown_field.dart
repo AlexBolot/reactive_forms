@@ -2,7 +2,7 @@
 // Use of this source code is governed by the MIT license that can be
 // found in the LICENSE file.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:reactive_forms/reactive_forms.dart';
 
 /// A reactive widget that wraps a [DropdownButtonFormField].
@@ -59,38 +59,28 @@ class ReactiveDropdownField<T> extends ReactiveFocusableFormField<T, T> {
   }) : assert(itemHeight == null || itemHeight > 0),
        super(
          builder: (ReactiveFormFieldState<T, T> field) {
-           final effectiveDecoration = decoration.applyDefaults(
-             Theme.of(field.context).inputDecorationTheme,
-           );
+           final effectiveDecoration = decoration.applyDefaults(Theme.of(field.context).inputDecorationTheme);
 
            var effectiveValue = field.value;
-           if (effectiveValue != null &&
-               !items.any((item) => item.value == effectiveValue)) {
+           if (effectiveValue != null && !items.any((item) => item.value == effectiveValue)) {
              effectiveValue = null;
            }
 
            final isDisabled = readOnly || field.control.disabled;
            var effectiveDisabledHint = disabledHint;
            if (isDisabled && disabledHint == null) {
-             final selectedItemIndex = items.indexWhere(
-               (item) => item.value == effectiveValue,
-             );
+             final selectedItemIndex = items.indexWhere((item) => item.value == effectiveValue);
              if (selectedItemIndex > -1) {
                effectiveDisabledHint =
                    selectedItemBuilder != null
-                       ? selectedItemBuilder(
-                         field.context,
-                       ).elementAt(selectedItemIndex)
+                       ? selectedItemBuilder(field.context).elementAt(selectedItemIndex)
                        : items.elementAt(selectedItemIndex).child;
              }
            }
 
            return DropdownButtonFormField<T>(
-             value: effectiveValue,
-             decoration: effectiveDecoration.copyWith(
-               errorText: field.errorText,
-               enabled: !isDisabled,
-             ),
+             initialValue: effectiveValue,
+             decoration: effectiveDecoration.copyWith(errorText: field.errorText, enabled: !isDisabled),
              items: items,
              selectedItemBuilder: selectedItemBuilder,
              hint: hint,

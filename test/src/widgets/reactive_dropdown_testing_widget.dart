@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:reactive_forms/reactive_forms.dart';
 
 class ReactiveDropdownTestingWidget extends StatelessWidget {
@@ -36,10 +36,7 @@ class ReactiveDropdownTestingWidget extends StatelessWidget {
             selectedItemBuilder: selectedItemBuilder,
             items:
                 items.map<DropdownMenuItem<String>>((item) {
-                  return DropdownMenuItem<String>(
-                    value: item,
-                    child: Text(item),
-                  );
+                  return DropdownMenuItem<String>(value: item, child: Text(item));
                 }).toList(),
           ),
         ),

@@ -4,11 +4,10 @@
 
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 abstract class InheritedStreamer<T> extends InheritedWidget {
-  const InheritedStreamer(this.stream, Widget child, {super.key})
-    : super(child: child);
+  const InheritedStreamer(this.stream, Widget child, {super.key}) : super(child: child);
 
   final Stream<T> stream;
 
@@ -18,8 +17,7 @@ abstract class InheritedStreamer<T> extends InheritedWidget {
   }
 
   @override
-  InheritedNotifierElement<T> createElement() =>
-      InheritedNotifierElement<T>(this);
+  InheritedNotifierElement<T> createElement() => InheritedNotifierElement<T>(this);
 }
 
 class InheritedNotifierElement<T> extends InheritedElement {

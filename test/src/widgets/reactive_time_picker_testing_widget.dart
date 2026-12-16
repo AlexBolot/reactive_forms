@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:reactive_forms/reactive_forms.dart';
 
 class ReactiveTimePickerTestingWidget extends StatelessWidget {
@@ -15,10 +15,7 @@ class ReactiveTimePickerTestingWidget extends StatelessWidget {
           child: ReactiveTimePicker(
             formControlName: 'time',
             builder: (context, picker, child) {
-              return TextButton(
-                onPressed: picker.showPicker,
-                child: const Text('Select Time'),
-              );
+              return TextButton(onPressed: picker.showPicker, child: const Text('Select Time'));
             },
           ),
         ),

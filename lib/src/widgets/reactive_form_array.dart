@@ -2,7 +2,7 @@
 // Use of this source code is governed by the MIT license that can be
 // found in the LICENSE file.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:reactive_forms/reactive_forms.dart';
 
 import '../widgets/form_control_inherited_notifier.dart';
@@ -11,12 +11,7 @@ import '../widgets/form_control_inherited_notifier.dart';
 /// This is the signature of a function that receives the [context],
 /// the [formArray] and an optional [child] and returns a [Widget].
 ///
-typedef ReactiveFormArrayBuilder<T> =
-    Widget Function(
-      BuildContext context,
-      FormArray<T> formArray,
-      Widget? child,
-    );
+typedef ReactiveFormArrayBuilder<T> = Widget Function(BuildContext context, FormArray<T> formArray, Widget? child);
 
 /// This class is responsible for create a [FormControlInheritedStreamer] for
 /// exposing a [FormArray] to all descendants widgets.
@@ -36,17 +31,11 @@ class ReactiveFormArray<T> extends StatefulWidget {
   /// The [child] is optional but is good practice to use if part of the widget
   /// subtree does not depend on the value of the [FormArray] that is bind
   /// with this widget.
-  const ReactiveFormArray({
-    super.key,
-    required this.builder,
-    this.formArrayName,
-    this.formArray,
-    this.child,
-  }) : assert(
-         (formArrayName != null && formArray == null) ||
-             (formArrayName == null && formArray != null),
-         'Must provide a formArrayName or a formArray, but not both at the same time.',
-       );
+  const ReactiveFormArray({super.key, required this.builder, this.formArrayName, this.formArray, this.child})
+    : assert(
+        (formArrayName != null && formArray == null) || (formArrayName == null && formArray != null),
+        'Must provide a formArrayName or a formArray, but not both at the same time.',
+      );
 
   @override
   ReactiveFormArrayState<T> createState() => ReactiveFormArrayState<T>();
@@ -78,11 +67,7 @@ class ReactiveFormArrayState<T> extends State<ReactiveFormArray<T>> {
       stream: _formArray.collectionChanges,
       child: Builder(
         builder: (context) {
-          return widget.builder(
-            context,
-            ReactiveForm.of(context)! as FormArray<T>,
-            widget.child,
-          );
+          return widget.builder(context, ReactiveForm.of(context)! as FormArray<T>, widget.child);
         },
       ),
     );

@@ -1,21 +1,17 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:reactive_forms/reactive_forms.dart';
 
 import 'reactive_text_field_testing_widget.dart';
 
 void main() {
   group('ReactiveTextField Tests', () {
-    testWidgets('When FormControl value changes text field updates value', (
-      WidgetTester tester,
-    ) async {
+    testWidgets('When FormControl value changes text field updates value', (WidgetTester tester) async {
       // Given: A group with an empty field 'name' is created
       final form = FormGroup({'name': FormControl<String>()});
 
       // And: a widget that is bind to the form
-      await tester.pumpWidget(
-        ReactiveTextFieldTestingWidget<String>(form: form),
-      );
+      await tester.pumpWidget(ReactiveTextFieldTestingWidget<String>(form: form));
 
       // Expect: that the text field has no value when painted
       expect(find.text('John'), findsNothing);
@@ -28,16 +24,12 @@ void main() {
       expect(find.text('John'), findsOneWidget);
     });
 
-    testWidgets('Call FormControl.focus() request focus on text field', (
-      WidgetTester tester,
-    ) async {
+    testWidgets('Call FormControl.focus() request focus on text field', (WidgetTester tester) async {
       // Given: A group with a field
       final form = FormGroup({'name': FormControl<String>(value: 'John')});
 
       // And: a widget that is bind to the form
-      await tester.pumpWidget(
-        ReactiveTextFieldTestingWidget<String>(form: form),
-      );
+      await tester.pumpWidget(ReactiveTextFieldTestingWidget<String>(form: form));
 
       // Expect: that the text field has no focus
       var textField = tester.firstWidget<TextField>(find.byType(TextField));
@@ -52,16 +44,12 @@ void main() {
       expect(textField.focusNode?.hasFocus, true);
     });
 
-    testWidgets('Call FormControl.unfocus() remove focus on text field', (
-      WidgetTester tester,
-    ) async {
+    testWidgets('Call FormControl.unfocus() remove focus on text field', (WidgetTester tester) async {
       // Given: A group with a field
       final form = FormGroup({'name': FormControl<String>(value: 'John')});
 
       // And: a widget that is bind to the form
-      await tester.pumpWidget(
-        ReactiveTextFieldTestingWidget<String>(form: form),
-      );
+      await tester.pumpWidget(ReactiveTextFieldTestingWidget<String>(form: form));
 
       // And: the text field has focused
       var textField = tester.firstWidget<TextField>(find.byType(TextField));
@@ -78,18 +66,14 @@ void main() {
       expect(textField.focusNode?.hasFocus, false);
     });
 
-    testWidgets('Remove focus on an invalid control show error messages', (
-      WidgetTester tester,
-    ) async {
+    testWidgets('Remove focus on an invalid control show error messages', (WidgetTester tester) async {
       // Given: A group with an invalid control
       final form = FormGroup({
         'name': FormControl<String>(validators: [Validators.required]),
       });
 
       // And: a widget that is bind to the form
-      await tester.pumpWidget(
-        ReactiveTextFieldTestingWidget<String>(form: form),
-      );
+      await tester.pumpWidget(ReactiveTextFieldTestingWidget<String>(form: form));
 
       // And: the text field has focused
       var textField = tester.firstWidget<TextField>(find.byType(TextField));
@@ -98,11 +82,7 @@ void main() {
       expect(textField.focusNode?.hasFocus, true);
 
       // Expect: errors are not visible yet
-      expect(
-        textField.decoration?.errorText,
-        null,
-        reason: 'errors are visible',
-      );
+      expect(textField.decoration?.errorText, null, reason: 'errors are visible');
 
       // When: call FormControl.unfocus()
       (form.control('name') as FormControl).unfocus();
@@ -113,105 +93,77 @@ void main() {
       expect(textField.decoration?.errorText, ValidationMessage.required);
     });
 
-    testWidgets(
-      'Remove focus, and mark a control as untouched does not show error messages',
-      (WidgetTester tester) async {
-        // Given: A group with an invalid control
-        final form = FormGroup({
-          'name': FormControl<String>(validators: [Validators.required]),
-        });
-
-        // And: a widget that is bind to the form
-        await tester.pumpWidget(
-          ReactiveTextFieldTestingWidget<String>(form: form),
-        );
-
-        // And: the text field has focused
-        var textField = tester.firstWidget<TextField>(find.byType(TextField));
-        textField.focusNode?.requestFocus();
-        await tester.pump();
-        expect(textField.focusNode?.hasFocus, true);
-
-        // Expect: errors are not visible yet
-        expect(
-          textField.decoration?.errorText,
-          null,
-          reason: 'errors are visible',
-        );
-
-        // When: call FormControl.unfocus(touched: false)
-        form.control('name').unfocus(touched: false);
-        await tester.pump();
-
-        // Then: the errors are not visible
-        textField = tester.firstWidget(find.byType(TextField)) as TextField;
-        expect(textField.decoration?.errorText, null);
-      },
-    );
-
-    testWidgets('Assertion Error if passing null as formControlName', (
+    testWidgets('Remove focus, and mark a control as untouched does not show error messages', (
       WidgetTester tester,
     ) async {
-      expect(
-        () => ReactiveTextField<String>(formControlName: null),
-        throwsAssertionError,
-      );
-    });
-
-    testWidgets(
-      'Errors not visible if FormControl untouched even when FormControl invalid',
-      (WidgetTester tester) async {
-        // Given: A group with a required field
-        final form = FormGroup({
-          'name': FormControl<String>(validators: [Validators.required]),
-        });
-
-        // And: a widget that is bind to the form
-        await tester.pumpWidget(
-          ReactiveTextFieldTestingWidget<String>(form: form),
-        );
-
-        // And: the field is invalid and untouched
-        expect(form.control('name').hasErrors, true);
-        expect(form.control('name').touched, false);
-
-        // Expect: text field is not showing errors
-        final textField =
-            tester.firstWidget(find.byType(TextField)) as TextField;
-        expect(textField.decoration?.errorText, null);
-      },
-    );
-
-    testWidgets('Errors visible when FormControl touched', (
-      WidgetTester tester,
-    ) async {
-      // Given: A group with a required and touched field
+      // Given: A group with an invalid control
       final form = FormGroup({
-        'name': FormControl<String>(
-          validators: [Validators.required],
-          touched: true,
-        ),
+        'name': FormControl<String>(validators: [Validators.required]),
       });
 
       // And: a widget that is bind to the form
-      await tester.pumpWidget(
-        ReactiveTextFieldTestingWidget<String>(form: form),
-      );
+      await tester.pumpWidget(ReactiveTextFieldTestingWidget<String>(form: form));
+
+      // And: the text field has focused
+      var textField = tester.firstWidget<TextField>(find.byType(TextField));
+      textField.focusNode?.requestFocus();
+      await tester.pump();
+      expect(textField.focusNode?.hasFocus, true);
+
+      // Expect: errors are not visible yet
+      expect(textField.decoration?.errorText, null, reason: 'errors are visible');
+
+      // When: call FormControl.unfocus(touched: false)
+      form.control('name').unfocus(touched: false);
+      await tester.pump();
+
+      // Then: the errors are not visible
+      textField = tester.firstWidget(find.byType(TextField)) as TextField;
+      expect(textField.decoration?.errorText, null);
+    });
+
+    testWidgets('Assertion Error if passing null as formControlName', (WidgetTester tester) async {
+      expect(() => ReactiveTextField<String>(formControlName: null), throwsAssertionError);
+    });
+
+    testWidgets('Errors not visible if FormControl untouched even when FormControl invalid', (
+      WidgetTester tester,
+    ) async {
+      // Given: A group with a required field
+      final form = FormGroup({
+        'name': FormControl<String>(validators: [Validators.required]),
+      });
+
+      // And: a widget that is bind to the form
+      await tester.pumpWidget(ReactiveTextFieldTestingWidget<String>(form: form));
+
+      // And: the field is invalid and untouched
+      expect(form.control('name').hasErrors, true);
+      expect(form.control('name').touched, false);
+
+      // Expect: text field is not showing errors
+      final textField = tester.firstWidget(find.byType(TextField)) as TextField;
+      expect(textField.decoration?.errorText, null);
+    });
+
+    testWidgets('Errors visible when FormControl touched', (WidgetTester tester) async {
+      // Given: A group with a required and touched field
+      final form = FormGroup({
+        'name': FormControl<String>(validators: [Validators.required], touched: true),
+      });
+
+      // And: a widget that is bind to the form
+      await tester.pumpWidget(ReactiveTextFieldTestingWidget<String>(form: form));
 
       // Then: text field is showing errors
       final textField = tester.firstWidget(find.byType(TextField)) as TextField;
       expect(textField.decoration?.errorText, ValidationMessage.required);
     });
 
-    testWidgets('Custom Validation Error is visible if supplied', (
-      WidgetTester tester,
-    ) async {
+    testWidgets('Custom Validation Error is visible if supplied', (WidgetTester tester) async {
       // Given: A group with a required and touched field
       final form = FormGroup({
-        'name': FormControl<String>(
-          validators: [Validators.required],
-          touched: true,
-        ),
+        'name': FormControl<String>(validators: [Validators.required], touched: true),
       });
 
       // And: a custom required message
@@ -221,9 +173,7 @@ void main() {
       await tester.pumpWidget(
         ReactiveTextFieldTestingWidget<String>(
           form: form,
-          validationMessages: {
-            ValidationMessage.required: (_) => customMessage,
-          },
+          validationMessages: {ValidationMessage.required: (_) => customMessage},
         ),
       );
 
@@ -232,18 +182,14 @@ void main() {
       expect(textField.decoration?.errorText, customMessage);
     });
 
-    testWidgets('Errors visible when control change to touched and dirty', (
-      WidgetTester tester,
-    ) async {
+    testWidgets('Errors visible when control change to touched and dirty', (WidgetTester tester) async {
       // Given: An invalid form
       final form = FormGroup({
         'name': FormControl<String>(validators: [Validators.required]),
       });
 
       // And: a widget that is bind to the form
-      await tester.pumpWidget(
-        ReactiveTextFieldTestingWidget<String>(form: form),
-      );
+      await tester.pumpWidget(ReactiveTextFieldTestingWidget<String>(form: form));
 
       // Expect: text field is not showing errors because is not touched
       var textField = tester.firstWidget<TextField>(find.byType(TextField));
@@ -268,8 +214,7 @@ void main() {
       await tester.pumpWidget(
         ReactiveTextFieldTestingWidget<String>(
           form: form,
-          showErrors:
-              (control) => control.invalid && control.touched && control.dirty,
+          showErrors: (control) => control.invalid && control.touched && control.dirty,
         ),
       );
 
@@ -287,48 +232,33 @@ void main() {
       expect(textField.decoration?.errorText, ValidationMessage.required);
     });
 
-    testWidgets('FormControlParentNotFoundException when no parent widget', (
-      WidgetTester tester,
-    ) async {
+    testWidgets('FormControlParentNotFoundException when no parent widget', (WidgetTester tester) async {
       FlutterError.onError = (errorDetails) {
-        expect(
-          errorDetails.exception,
-          isInstanceOf<FormControlParentNotFoundException>(),
-        );
+        expect(errorDetails.exception, isInstanceOf<FormControlParentNotFoundException>());
       };
 
       // Expect: error when create text field without parent widget
-      await tester.pumpWidget(
-        ReactiveTextField<String>(formControlName: 'name'),
-      );
+      await tester.pumpWidget(ReactiveTextField<String>(formControlName: 'name'));
     });
 
-    testWidgets('Control disabled by default disable Text field', (
-      WidgetTester tester,
-    ) async {
+    testWidgets('Control disabled by default disable Text field', (WidgetTester tester) async {
       // Given: An form with disabled control
       final form = FormGroup({'name': FormControl<String>(disabled: true)});
 
       // And: a widget that is bind to the form
-      await tester.pumpWidget(
-        ReactiveTextFieldTestingWidget<String>(form: form),
-      );
+      await tester.pumpWidget(ReactiveTextFieldTestingWidget<String>(form: form));
 
       // Then: the text field is disabled
       final textField = tester.firstWidget<TextField>(find.byType(TextField));
       expect(textField.enabled, false);
     });
 
-    testWidgets('Disable a control disable text field', (
-      WidgetTester tester,
-    ) async {
+    testWidgets('Disable a control disable text field', (WidgetTester tester) async {
       // Given: An form
       final form = FormGroup({'name': FormControl<String>()});
 
       // And: a widget that is bind to the form
-      await tester.pumpWidget(
-        ReactiveTextFieldTestingWidget<String>(form: form),
-      );
+      await tester.pumpWidget(ReactiveTextFieldTestingWidget<String>(form: form));
 
       // When: disable form
       form.markAsDisabled();
@@ -339,16 +269,12 @@ void main() {
       expect(textField.enabled, false);
     });
 
-    testWidgets('Enable a control enable text field', (
-      WidgetTester tester,
-    ) async {
+    testWidgets('Enable a control enable text field', (WidgetTester tester) async {
       // Given: An form with disabled control
       final form = FormGroup({'name': FormControl<String>(disabled: true)});
 
       // And: a widget that is bind to the form
-      await tester.pumpWidget(
-        ReactiveTextFieldTestingWidget<String>(form: form),
-      );
+      await tester.pumpWidget(ReactiveTextFieldTestingWidget<String>(form: form));
 
       // When: enable form
       form.markAsEnabled();
@@ -359,16 +285,12 @@ void main() {
       expect(textField.enabled, true);
     });
 
-    testWidgets('Change value of a text field marks control as dirty', (
-      WidgetTester tester,
-    ) async {
+    testWidgets('Change value of a text field marks control as dirty', (WidgetTester tester) async {
       // Given: a form with
       final form = FormGroup({'name': FormControl<String>()});
 
       // And: a widget that is bind to the form
-      await tester.pumpWidget(
-        ReactiveTextFieldTestingWidget<String>(form: form),
-      );
+      await tester.pumpWidget(ReactiveTextFieldTestingWidget<String>(form: form));
 
       // Expect: control isn't dirty
       expect(form.control('name').dirty, false);
@@ -377,16 +299,10 @@ void main() {
       await tester.enterText(find.byType(TextField), 'some value');
 
       // Then: the control is dirty
-      expect(
-        form.control('name').dirty,
-        true,
-        reason: 'control is not marked as dirty',
-      );
+      expect(form.control('name').dirty, true, reason: 'control is not marked as dirty');
     });
 
-    testWidgets('Checks dirty state inside a custom validator', (
-      WidgetTester tester,
-    ) async {
+    testWidgets('Checks dirty state inside a custom validator', (WidgetTester tester) async {
       // Given: a form with custom validator
       var isControlDirty = false;
 
@@ -396,15 +312,11 @@ void main() {
       }
 
       final form = FormGroup({
-        'name': FormControl<String>(
-          validators: [Validators.delegate(validator)],
-        ),
+        'name': FormControl<String>(validators: [Validators.delegate(validator)]),
       });
 
       // And: a widget that is bind to the form
-      await tester.pumpWidget(
-        ReactiveTextFieldTestingWidget<String>(form: form),
-      );
+      await tester.pumpWidget(ReactiveTextFieldTestingWidget<String>(form: form));
 
       // Expect: control isn't dirty
       expect(isControlDirty, false);
@@ -416,112 +328,73 @@ void main() {
       expect(isControlDirty, true, reason: 'control is not marked as dirty');
     });
 
-    testWidgets('IntValueAccessor selected when control is FormControl<int>', (
-      WidgetTester tester,
-    ) async {
+    testWidgets('IntValueAccessor selected when control is FormControl<int>', (WidgetTester tester) async {
       // Given: a form
       final form = FormGroup({'age': FormControl<int>()});
 
       // And: a widget that is bind to the form
-      await tester.pumpWidget(
-        ReactiveTextFieldTestingWidget<int>(
-          form: form,
-          bindings: {'textField': 'age'},
-        ),
-      );
+      await tester.pumpWidget(ReactiveTextFieldTestingWidget<int>(form: form, bindings: {'textField': 'age'}));
 
       // When: get the state of the text field
       final state =
-          tester.allStates.firstWhere(
-                (state) => state.widget is ReactiveTextField<int>,
-              )
+          tester.allStates.firstWhere((state) => state.widget is ReactiveTextField<int>)
               as ReactiveFormFieldState<int, String>;
 
       // Then: the value accessor is IntValueAccessor
       expect(state.valueAccessor, isInstanceOf<IntValueAccessor>());
     });
 
-    testWidgets(
-      'DoubleValueAccessor selected when control is FormControl<double>',
-      (WidgetTester tester) async {
-        // Given: a form
-        final form = FormGroup({'amount': FormControl<double>()});
+    testWidgets('DoubleValueAccessor selected when control is FormControl<double>', (WidgetTester tester) async {
+      // Given: a form
+      final form = FormGroup({'amount': FormControl<double>()});
 
-        // And: a widget that is bind to the form
-        await tester.pumpWidget(
-          ReactiveTextFieldTestingWidget<double>(
-            form: form,
-            bindings: {'textField': 'amount'},
-          ),
-        );
+      // And: a widget that is bind to the form
+      await tester.pumpWidget(ReactiveTextFieldTestingWidget<double>(form: form, bindings: {'textField': 'amount'}));
 
-        // When: get the state of the text field
-        final state =
-            tester.allStates.firstWhere(
-                  (state) => state.widget is ReactiveTextField<double>,
-                )
-                as ReactiveFormFieldState<double, String>;
+      // When: get the state of the text field
+      final state =
+          tester.allStates.firstWhere((state) => state.widget is ReactiveTextField<double>)
+              as ReactiveFormFieldState<double, String>;
 
-        // Then: the value accessor is DoubleValueAccessor
-        expect(state.valueAccessor, isInstanceOf<DoubleValueAccessor>());
-      },
-    );
+      // Then: the value accessor is DoubleValueAccessor
+      expect(state.valueAccessor, isInstanceOf<DoubleValueAccessor>());
+    });
 
-    testWidgets(
-      'DateTimeValueAccessor selected when control is FormControl<DateTime>',
-      (WidgetTester tester) async {
-        // Given: a form
-        final form = FormGroup({'birthDate': FormControl<DateTime>()});
+    testWidgets('DateTimeValueAccessor selected when control is FormControl<DateTime>', (WidgetTester tester) async {
+      // Given: a form
+      final form = FormGroup({'birthDate': FormControl<DateTime>()});
 
-        // And: a widget that is bind to the form
-        await tester.pumpWidget(
-          ReactiveTextFieldTestingWidget<DateTime>(
-            form: form,
-            bindings: {'textField': 'birthDate'},
-          ),
-        );
+      // And: a widget that is bind to the form
+      await tester.pumpWidget(
+        ReactiveTextFieldTestingWidget<DateTime>(form: form, bindings: {'textField': 'birthDate'}),
+      );
 
-        // When: get the state of the text field
-        final state =
-            tester.allStates.firstWhere(
-                  (state) => state.widget is ReactiveTextField<DateTime>,
-                )
-                as ReactiveFormFieldState<DateTime, String>;
+      // When: get the state of the text field
+      final state =
+          tester.allStates.firstWhere((state) => state.widget is ReactiveTextField<DateTime>)
+              as ReactiveFormFieldState<DateTime, String>;
 
-        // Then: the value accessor is DateTimeValueAccessor
-        expect(state.valueAccessor, isInstanceOf<DateTimeValueAccessor>());
-      },
-    );
+      // Then: the value accessor is DateTimeValueAccessor
+      expect(state.valueAccessor, isInstanceOf<DateTimeValueAccessor>());
+    });
 
-    testWidgets(
-      'TimeOfDayValueAccessor selected when control is FormControl<TimeOfDay>',
-      (WidgetTester tester) async {
-        // Given: a form with
-        final form = FormGroup({'time': FormControl<TimeOfDay>()});
+    testWidgets('TimeOfDayValueAccessor selected when control is FormControl<TimeOfDay>', (WidgetTester tester) async {
+      // Given: a form with
+      final form = FormGroup({'time': FormControl<TimeOfDay>()});
 
-        // And: a widget that is bind to the form
-        await tester.pumpWidget(
-          ReactiveTextFieldTestingWidget<TimeOfDay>(
-            form: form,
-            bindings: {'textField': 'time'},
-          ),
-        );
+      // And: a widget that is bind to the form
+      await tester.pumpWidget(ReactiveTextFieldTestingWidget<TimeOfDay>(form: form, bindings: {'textField': 'time'}));
 
-        // When: get the state of the text field
-        final state =
-            tester.allStates.firstWhere(
-                  (state) => state.widget is ReactiveTextField<TimeOfDay>,
-                )
-                as ReactiveFormFieldState<TimeOfDay, String>;
+      // When: get the state of the text field
+      final state =
+          tester.allStates.firstWhere((state) => state.widget is ReactiveTextField<TimeOfDay>)
+              as ReactiveFormFieldState<TimeOfDay, String>;
 
-        // Then: the value accessor is TimeOfDayValueAccessor
-        expect(state.valueAccessor, isInstanceOf<TimeOfDayValueAccessor>());
-      },
-    );
+      // Then: the value accessor is TimeOfDayValueAccessor
+      expect(state.valueAccessor, isInstanceOf<TimeOfDayValueAccessor>());
+    });
 
-    testWidgets('Provide a FocusNode to ReactiveTextField', (
-      WidgetTester tester,
-    ) async {
+    testWidgets('Provide a FocusNode to ReactiveTextField', (WidgetTester tester) async {
       // Given: A group with a field
       final form = FormGroup({'name': FormControl<String>(value: 'John')});
 
@@ -529,52 +402,37 @@ void main() {
       final focusNode = FocusNode();
 
       // And: a widget that is bind to the form
-      await tester.pumpWidget(
-        ReactiveTextFieldTestingWidget<String>(
-          form: form,
-          focusNode: focusNode,
-        ),
-      );
+      await tester.pumpWidget(ReactiveTextFieldTestingWidget<String>(form: form, focusNode: focusNode));
 
       // Expect: text field has the provided focus node
       final textField = tester.firstWidget<TextField>(find.byType(TextField));
       expect(textField.focusNode, focusNode);
     });
 
-    testWidgets(
-      'Provide a FocusNode to ReactiveTextField and access it through focus controller',
-      (WidgetTester tester) async {
-        // Given: A group with a field
-        final nameControl = FormControl(value: 'John');
-        final form = FormGroup({'name': nameControl});
-
-        // And: a focus node
-        final focusNode = FocusNode();
-
-        // And: a widget that is bind to the form
-        await tester.pumpWidget(
-          ReactiveTextFieldTestingWidget<String>(
-            form: form,
-            focusNode: focusNode,
-          ),
-        );
-
-        // Expect: text field has the provided focus node and is the same of the focus controller
-        final textField = tester.firstWidget<TextField>(find.byType(TextField));
-        expect(textField.focusNode, nameControl.focusController?.focusNode);
-      },
-    );
-
-    testWidgets('Bound widget with dynamic data type to String control', (
+    testWidgets('Provide a FocusNode to ReactiveTextField and access it through focus controller', (
       WidgetTester tester,
     ) async {
+      // Given: A group with a field
+      final nameControl = FormControl(value: 'John');
+      final form = FormGroup({'name': nameControl});
+
+      // And: a focus node
+      final focusNode = FocusNode();
+
+      // And: a widget that is bind to the form
+      await tester.pumpWidget(ReactiveTextFieldTestingWidget<String>(form: form, focusNode: focusNode));
+
+      // Expect: text field has the provided focus node and is the same of the focus controller
+      final textField = tester.firstWidget<TextField>(find.byType(TextField));
+      expect(textField.focusNode, nameControl.focusController?.focusNode);
+    });
+
+    testWidgets('Bound widget with dynamic data type to String control', (WidgetTester tester) async {
       // Given: A group with an empty field 'name' is created
       final form = FormGroup({'name': FormControl<String>()});
 
       // And: a widget that is bind to the form
-      await tester.pumpWidget(
-        ReactiveTextFieldTestingWidget<dynamic>(form: form),
-      );
+      await tester.pumpWidget(ReactiveTextFieldTestingWidget<dynamic>(form: form));
 
       // When: set a value to field 'name'
       final value = 'John';
@@ -586,16 +444,12 @@ void main() {
       expect(textField.controller?.text, value);
     });
 
-    testWidgets('Bound widget with dynamic data type to int control', (
-      WidgetTester tester,
-    ) async {
+    testWidgets('Bound widget with dynamic data type to int control', (WidgetTester tester) async {
       // Given: A group with an empty field 'name' is created
       final form = FormGroup({'name': FormControl<int>()});
 
       // And: a widget that is bind to the form
-      await tester.pumpWidget(
-        ReactiveTextFieldTestingWidget<dynamic>(form: form),
-      );
+      await tester.pumpWidget(ReactiveTextFieldTestingWidget<dynamic>(form: form));
 
       // When: set a value to field 'name'
       final value = 35;
@@ -607,49 +461,44 @@ void main() {
       expect(textField.controller?.text, '35');
     });
 
-    testWidgets(
-      'When FormControl value changes onChanged callback is executed',
-      (WidgetTester tester) async {
-        // Given: A group with an empty field 'name' is created
-        final form = FormGroup({'name': FormControl<String>()});
+    testWidgets('When FormControl value changes onChanged callback is executed', (WidgetTester tester) async {
+      // Given: A group with an empty field 'name' is created
+      final form = FormGroup({'name': FormControl<String>()});
 
-        // And: a widget that is bind to the form
-        var callbackCalled = false;
-        FormControl<String>? callbackArg;
+      // And: a widget that is bind to the form
+      var callbackCalled = false;
+      FormControl<String>? callbackArg;
 
-        await tester.pumpWidget(
-          ReactiveTextFieldTestingWidget<String>(
-            form: form,
-            onChanged: (control) {
-              callbackCalled = true;
-              callbackArg = control;
-            },
-          ),
-        );
+      await tester.pumpWidget(
+        ReactiveTextFieldTestingWidget<String>(
+          form: form,
+          onChanged: (control) {
+            callbackCalled = true;
+            callbackArg = control;
+          },
+        ),
+      );
 
-        // Expect: onChanged is not called
-        expect(callbackCalled, false);
+      // Expect: onChanged is not called
+      expect(callbackCalled, false);
 
-        // When: change the user change the value of the text field
-        final textValue = 'John';
-        final textField = tester.firstWidget<TextField>(find.byType(TextField));
-        textField.onChanged!(textValue);
-        await tester.pump();
+      // When: change the user change the value of the text field
+      final textValue = 'John';
+      final textField = tester.firstWidget<TextField>(find.byType(TextField));
+      textField.onChanged!(textValue);
+      await tester.pump();
 
-        // Then: callback on changed called
-        expect(callbackCalled, true);
+      // Then: callback on changed called
+      expect(callbackCalled, true);
 
-        // And: callback argument is the control
-        expect(callbackArg, form.control('name'));
+      // And: callback argument is the control
+      expect(callbackArg, form.control('name'));
 
-        // And: control has the right value
-        expect(form.control('name').value, textValue);
-      },
-    );
+      // And: control has the right value
+      expect(form.control('name').value, textValue);
+    });
 
-    testWidgets('Test the onTab callback is called', (
-      WidgetTester tester,
-    ) async {
+    testWidgets('Test the onTab callback is called', (WidgetTester tester) async {
       // Given: A group with an empty field 'name' is created
       final form = FormGroup({'name': FormControl<String>()});
 
@@ -679,16 +528,10 @@ void main() {
       expect(callbackCalled, true);
 
       // And: callback argument is the control
-      expect(
-        callbackArg,
-        form.control('name'),
-        reason: 'onTap callback not called',
-      );
+      expect(callbackArg, form.control('name'), reason: 'onTap callback not called');
     });
 
-    testWidgets('Test the onSubmitted callback is called', (
-      WidgetTester tester,
-    ) async {
+    testWidgets('Test the onSubmitted callback is called', (WidgetTester tester) async {
       // Given: A group with an empty field 'name' is created
       final form = FormGroup({'name': FormControl<String>()});
 
@@ -718,16 +561,10 @@ void main() {
       expect(callbackCalled, true);
 
       // And: callback argument is the control
-      expect(
-        callbackArg,
-        form.control('name'),
-        reason: 'onSubmitted callback not called',
-      );
+      expect(callbackArg, form.control('name'), reason: 'onSubmitted callback not called');
     });
 
-    testWidgets('Test the onEditingComplete callback is called', (
-      WidgetTester tester,
-    ) async {
+    testWidgets('Test the onEditingComplete callback is called', (WidgetTester tester) async {
       // Given: A group with an empty field 'name' is created
       final form = FormGroup({'name': FormControl<String>()});
 
@@ -757,11 +594,7 @@ void main() {
       expect(callbackCalled, true);
 
       // And: callback argument is the control
-      expect(
-        callbackArg,
-        form.control('name'),
-        reason: 'onEditingComplete callback not called',
-      );
+      expect(callbackArg, form.control('name'), reason: 'onEditingComplete callback not called');
     });
   });
 }

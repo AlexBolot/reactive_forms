@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:reactive_forms/reactive_forms.dart';
 
 void main() {
@@ -12,9 +12,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Reactive Forms Login',
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
-      ),
+      theme: ThemeData(primarySwatch: Colors.blue),
       home: const LoginPage(),
     );
   }
@@ -30,12 +28,8 @@ class LoginPage extends StatefulWidget {
 class _LoginPageState extends State<LoginPage> {
   // Define the form group
   final FormGroup form = FormGroup({
-    'email': FormControl<String>(
-      validators: [Validators.required, Validators.email],
-    ),
-    'password': FormControl<String>(
-      validators: [Validators.required, Validators.minLength(8)],
-    ),
+    'email': FormControl<String>(validators: [Validators.required, Validators.email]),
+    'password': FormControl<String>(validators: [Validators.required, Validators.minLength(8)]),
   });
 
   void _login() {
@@ -46,24 +40,18 @@ class _LoginPageState extends State<LoginPage> {
       print('Password: ${form.control('password').value}');
       // You would typically navigate to another screen here
       // or make an API call.
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Login Successful!')),
-      );
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Login Successful!')));
     } else {
       // Mark fields as touched to show errors if not already shown
       form.markAllAsTouched();
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please correct the errors.')),
-      );
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Please correct the errors.')));
     }
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Login'),
-      ),
+      appBar: AppBar(title: const Text('Login')),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         // Use ReactiveForm widget to bind the FormGroup
@@ -75,15 +63,10 @@ class _LoginPageState extends State<LoginPage> {
               // Email Field
               ReactiveTextField<String>(
                 formControlName: 'email',
-                decoration: const InputDecoration(
-                  labelText: 'Email',
-                  border: OutlineInputBorder(),
-                ),
+                decoration: const InputDecoration(labelText: 'Email', border: OutlineInputBorder()),
                 validationMessages: {
-                  ValidationMessage.required: (_) =>
-                      'The email must not be empty',
-                  ValidationMessage.email: (_) =>
-                      'The email value must be a valid email',
+                  ValidationMessage.required: (_) => 'The email must not be empty',
+                  ValidationMessage.email: (_) => 'The email value must be a valid email',
                 },
                 keyboardType: TextInputType.emailAddress,
               ),
@@ -92,16 +75,12 @@ class _LoginPageState extends State<LoginPage> {
               // Password Field
               ReactiveTextField<String>(
                 formControlName: 'password',
-                decoration: const InputDecoration(
-                  labelText: 'Password',
-                  border: OutlineInputBorder(),
-                ),
+                decoration: const InputDecoration(labelText: 'Password', border: OutlineInputBorder()),
                 obscureText: true,
                 validationMessages: {
-                  ValidationMessage.required: (_) =>
-                      'The password must not be empty',
-                  ValidationMessage.minLength: (error) =>
-                      'The password must be at least ${(error as Map)['requiredLength']} characters long',
+                  ValidationMessage.required: (_) => 'The password must not be empty',
+                  ValidationMessage.minLength:
+                      (error) => 'The password must be at least ${(error as Map)['requiredLength']} characters long',
                 },
               ),
               const SizedBox(height: 24.0),

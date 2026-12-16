@@ -1,19 +1,15 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:reactive_forms/reactive_forms.dart';
 
 import 'reactive_time_picker_testing_widget.dart';
 
 void main() {
   group('ReactiveTimePicker Tests', () {
-    testWidgets('Selected time of picker is default value of control', (
-      WidgetTester tester,
-    ) async {
+    testWidgets('Selected time of picker is default value of control', (WidgetTester tester) async {
       // Given: a form and a date time field with default value
       final defaultValue = TimeOfDay.now();
-      final form = FormGroup({
-        'time': FormControl<TimeOfDay>(value: defaultValue),
-      });
+      final form = FormGroup({'time': FormControl<TimeOfDay>(value: defaultValue)});
 
       // And: a widget bound to the form
       await tester.pumpWidget(ReactiveTimePickerTestingWidget(form: form));

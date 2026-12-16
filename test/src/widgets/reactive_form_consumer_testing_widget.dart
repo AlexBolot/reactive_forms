@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:reactive_forms/reactive_forms.dart';
 
 class ReactiveFormConsumerTestingWidget extends StatelessWidget {
@@ -14,10 +14,7 @@ class ReactiveFormConsumerTestingWidget extends StatelessWidget {
           formGroup: form,
           child: ReactiveFormConsumer(
             builder: (context, form, child) {
-              return ElevatedButton(
-                onPressed: form.valid ? () {} : null,
-                child: Container(),
-              );
+              return ElevatedButton(onPressed: form.valid ? () {} : null, child: Container());
             },
           ),
         ),

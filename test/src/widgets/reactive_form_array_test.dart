@@ -1,21 +1,15 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:reactive_forms/reactive_forms.dart';
 
 import 'reactive_form_array_testing_widget.dart';
 
 void main() {
   group('ReactiveFormArray Tests', () {
-    testWidgets('ReactiveFormArray display same amount of items of the array', (
-      WidgetTester tester,
-    ) async {
+    testWidgets('ReactiveFormArray display same amount of items of the array', (WidgetTester tester) async {
       // Given: a form with array
       final form = FormGroup({
-        'array': FormArray<Object>([
-          FormControl(),
-          FormControl(),
-          FormControl(),
-        ]),
+        'array': FormArray<Object>([FormControl(), FormControl(), FormControl()]),
       });
 
       // And: a widget bind to the form
@@ -26,16 +20,10 @@ void main() {
       expect(texts.length, 3);
     });
 
-    testWidgets('ReactiveFormArray rebuild when added control', (
-      WidgetTester tester,
-    ) async {
+    testWidgets('ReactiveFormArray rebuild when added control', (WidgetTester tester) async {
       // Given: a form with array
       final form = FormGroup({
-        'array': FormArray<Object>([
-          FormControl(),
-          FormControl(),
-          FormControl(),
-        ]),
+        'array': FormArray<Object>([FormControl(), FormControl(), FormControl()]),
       });
 
       // And: a widget bind to the form
@@ -50,26 +38,17 @@ void main() {
       expect(texts.length, 4);
     });
 
-    testWidgets('ReactiveFormArray rebuild when added collection of control', (
-      WidgetTester tester,
-    ) async {
+    testWidgets('ReactiveFormArray rebuild when added collection of control', (WidgetTester tester) async {
       // Given: a form with array
       final form = FormGroup({
-        'array': FormArray<Object>([
-          FormControl(),
-          FormControl(),
-          FormControl(),
-        ]),
+        'array': FormArray<Object>([FormControl(), FormControl(), FormControl()]),
       });
 
       // And: a widget bind to the form
       await tester.pumpWidget(ReactiveFormArrayTestingWidget(form: form));
 
       // When: add new controls to array
-      (form.control('array') as FormArray<Object>).addAll([
-        FormControl(),
-        FormControl(),
-      ]);
+      (form.control('array') as FormArray<Object>).addAll([FormControl(), FormControl()]);
       await tester.pump();
 
       // Expect: display the same amount of items of the array
@@ -77,16 +56,10 @@ void main() {
       expect(texts.length, 5);
     });
 
-    testWidgets('ReactiveFormArray rebuild when remove control', (
-      WidgetTester tester,
-    ) async {
+    testWidgets('ReactiveFormArray rebuild when remove control', (WidgetTester tester) async {
       // Given: a form with array
       final form = FormGroup({
-        'array': FormArray<Object>([
-          FormControl(),
-          FormControl(),
-          FormControl(),
-        ]),
+        'array': FormArray<Object>([FormControl(), FormControl(), FormControl()]),
       });
 
       // And: a widget bind to the form
@@ -101,19 +74,11 @@ void main() {
       expect(texts.length, 2);
     });
 
-    testWidgets('Assert error if formArrayName and formArray is null', (
-      WidgetTester tester,
-    ) async {
-      expect(
-        () =>
-            ReactiveFormArray(builder: (context, array, child) => Container()),
-        throwsAssertionError,
-      );
+    testWidgets('Assert error if formArrayName and formArray is null', (WidgetTester tester) async {
+      expect(() => ReactiveFormArray(builder: (context, array, child) => Container()), throwsAssertionError);
     });
 
-    testWidgets('Assert error if formArrayName and formArray not null', (
-      WidgetTester tester,
-    ) async {
+    testWidgets('Assert error if formArrayName and formArray not null', (WidgetTester tester) async {
       expect(
         () => ReactiveFormArray<int>(
           formArrayName: 'some',

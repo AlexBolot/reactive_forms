@@ -2,7 +2,7 @@
 // Use of this source code is governed by the MIT license that can be
 // found in the LICENSE file.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:reactive_forms/reactive_forms.dart';
 
 /// This is a convenience widget that wraps a [CheckboxListTile] widget in a
@@ -56,9 +56,7 @@ class ReactiveCheckboxListTile extends ReactiveFocusableFormField<bool, bool> {
     double checkboxScaleFactor = 1.0,
     ShowErrorsFunction<bool>? showErrors,
   }) : super(
-         showErrors:
-             showErrors ??
-             (control) => control.invalid && (control.dirty || control.touched),
+         showErrors: showErrors ?? (control) => control.invalid && (control.dirty || control.touched),
          builder: (field) {
            return CheckboxListTile(
              value: tristate ? field.value : field.value ?? false,

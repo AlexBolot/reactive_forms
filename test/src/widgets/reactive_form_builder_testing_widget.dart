@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:reactive_forms/reactive_forms.dart';
 
 class ReactiveFormBuilderTestingWidget<T> extends StatelessWidget {
@@ -22,10 +22,7 @@ class ReactiveFormBuilderTestingWidget<T> extends StatelessWidget {
           builder: (context, form, child) {
             return Column(
               children: <Widget>[
-                ReactiveTextField<T>(
-                  formControlName: bindings['textField'],
-                  validationMessages: validationMessages,
-                ),
+                ReactiveTextField<T>(formControlName: bindings['textField'], validationMessages: validationMessages),
               ],
             );
           },

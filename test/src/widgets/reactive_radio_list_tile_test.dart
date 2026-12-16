@@ -1,141 +1,82 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:reactive_forms/reactive_forms.dart';
 
 import 'reactive_radio_list_tile_testing_widget.dart';
 
 void main() {
   group('ReactiveRadioListTile Tests', () {
-    testWidgets('Radio init with true if control init in true', (
-      WidgetTester tester,
-    ) async {
+    testWidgets('Radio init with true if control init in true', (WidgetTester tester) async {
       // Given: a form with and a control with default true
-      final form = FormGroup({
-        reactiveRadioListTileTestingName: FormControl<bool>(value: true),
-      });
+      final form = FormGroup({reactiveRadioListTileTestingName: FormControl<bool>(value: true)});
 
       // And: a widget that is bind to the form
       await tester.pumpWidget(ReactiveRadioListTileTestingWidget(form: form));
 
       // Expect radio group value is true
-      final radioType =
-          const Radio<bool>(
-            value: false,
-            groupValue: null,
-            onChanged: null,
-          ).runtimeType;
-
-      final radio = tester.firstWidget<Radio<bool>>(find.byType(radioType));
-      expect(radio.groupValue, true);
+      final radioGroup = tester.widget<RadioGroup<bool>>(find.byType(RadioGroup<bool>));
+      expect(radioGroup.groupValue, true);
     });
 
-    testWidgets('Radio init with false if control init in false', (
-      WidgetTester tester,
-    ) async {
+    testWidgets('Radio init with false if control init in false', (WidgetTester tester) async {
       // Given: a form with and a control with default false
-      final form = FormGroup({
-        reactiveRadioListTileTestingName: FormControl<bool>(value: false),
-      });
+      final form = FormGroup({reactiveRadioListTileTestingName: FormControl<bool>(value: false)});
 
       // And: a widget that is bind to the form
       await tester.pumpWidget(ReactiveRadioListTileTestingWidget(form: form));
 
       // Expect radio group value is false
-      final radioType =
-          const Radio<bool>(
-            value: true,
-            groupValue: null,
-            onChanged: null,
-          ).runtimeType;
-
-      final radio = tester.firstWidget<Radio<bool>>(find.byType(radioType));
-      expect(radio.groupValue, false);
+      final radioGroup = tester.widget<RadioGroup<bool>>(find.byType(RadioGroup<bool>));
+      expect(radioGroup.groupValue, false);
     });
 
-    testWidgets(
-      'Radio changes value to true when control value changes to true',
-      (WidgetTester tester) async {
-        // Given: a form with and a control with default false
-        final form = FormGroup({
-          reactiveRadioListTileTestingName: FormControl<bool>(value: false),
-        });
+    testWidgets('Radio changes value to true when control value changes to true', (WidgetTester tester) async {
+      // Given: a form with and a control with default false
+      final form = FormGroup({reactiveRadioListTileTestingName: FormControl<bool>(value: false)});
 
-        // And: a widget that is bind to the form
-        await tester.pumpWidget(ReactiveRadioListTileTestingWidget(form: form));
+      // And: a widget that is bind to the form
+      await tester.pumpWidget(ReactiveRadioListTileTestingWidget(form: form));
 
-        // When: changes control to true
-        form.control(reactiveRadioListTileTestingName).value = true;
-        await tester.pump();
+      // When: changes control to true
+      form.control(reactiveRadioListTileTestingName).value = true;
+      await tester.pump();
 
-        // Expect radio group value is true
-        final radioType =
-            const Radio<bool>(
-              value: false,
-              groupValue: null,
-              onChanged: null,
-            ).runtimeType;
+      // Expect radio group value is true
+      final radioGroup = tester.widget<RadioGroup<bool>>(find.byType(RadioGroup<bool>));
+      expect(radioGroup.groupValue, true);
+    });
 
-        final radio = tester.firstWidget<Radio<bool>>(find.byType(radioType));
-        expect(radio.groupValue, true);
-      },
-    );
-
-    testWidgets(
-      'Radio changes value to false when control value changes to false',
-      (WidgetTester tester) async {
-        // Given: a form with and a control with default true
-        final form = FormGroup({
-          reactiveRadioListTileTestingName: FormControl<bool>(value: true),
-        });
-
-        // And: a widget that is bind to the form
-        await tester.pumpWidget(ReactiveRadioListTileTestingWidget(form: form));
-
-        // When: changes control to false
-        form.control(reactiveRadioListTileTestingName).value = false;
-        await tester.pump();
-
-        // Expect radio group value is true
-        final radioType =
-            const Radio<bool>(
-              value: true,
-              groupValue: null,
-              onChanged: null,
-            ).runtimeType;
-
-        final radio = tester.firstWidget<Radio<bool>>(find.byType(radioType));
-        expect(radio.groupValue, false);
-      },
-    );
-
-    testWidgets('Control disabled by default disable Radio', (
-      WidgetTester tester,
-    ) async {
+    testWidgets('Radio changes value to false when control value changes to false', (WidgetTester tester) async {
       // Given: a form with and a control with default true
-      final form = FormGroup({
-        reactiveRadioListTileTestingName: FormControl<bool>(disabled: true),
-      });
+      final form = FormGroup({reactiveRadioListTileTestingName: FormControl<bool>(value: true)});
+
+      // And: a widget that is bind to the form
+      await tester.pumpWidget(ReactiveRadioListTileTestingWidget(form: form));
+
+      // When: changes control to false
+      form.control(reactiveRadioListTileTestingName).value = false;
+      await tester.pump();
+
+      // Expect radio group value is false
+      final radioGroup = tester.widget<RadioGroup<bool>>(find.byType(RadioGroup<bool>));
+      expect(radioGroup.groupValue, false);
+    });
+
+    testWidgets('Control disabled by default disable Radio', (WidgetTester tester) async {
+      // Given: a form with and a control with default true
+      final form = FormGroup({reactiveRadioListTileTestingName: FormControl<bool>(disabled: true)});
 
       // And: a widget that is bind to the form
       await tester.pumpWidget(ReactiveRadioListTileTestingWidget(form: form));
 
       // Then: the radio is disabled
-      final radioType =
-          const Radio<bool>(
-            value: true,
-            groupValue: null,
-            onChanged: null,
-          ).runtimeType;
-
-      final radio = tester.firstWidget<Radio<bool>>(find.byType(radioType));
-      expect(radio.onChanged, null);
+      final radio = tester.widget<RadioListTile<bool>>(find.byType(RadioListTile<bool>));
+      expect(radio.enabled, false);
     });
 
     testWidgets('Disable a control disable Radio', (WidgetTester tester) async {
       // Given: a form
-      final form = FormGroup({
-        reactiveRadioListTileTestingName: FormControl<bool>(),
-      });
+      final form = FormGroup({reactiveRadioListTileTestingName: FormControl<bool>()});
 
       // And: a widget that is bind to the form
       await tester.pumpWidget(ReactiveRadioListTileTestingWidget(form: form));
@@ -145,22 +86,13 @@ void main() {
       await tester.pump();
 
       // Then: the radio is disabled
-      final radioType =
-          const Radio<bool>(
-            value: true,
-            groupValue: null,
-            onChanged: null,
-          ).runtimeType;
-
-      final radio = tester.firstWidget<Radio<bool>>(find.byType(radioType));
-      expect(radio.onChanged, null);
+      final radio = tester.widget<RadioListTile<bool>>(find.byType(RadioListTile<bool>));
+      expect(radio.enabled, false);
     });
 
     testWidgets('Enable a control enable Radio', (WidgetTester tester) async {
       // Given: a form with disabled
-      final form = FormGroup({
-        reactiveRadioListTileTestingName: FormControl<bool>(disabled: true),
-      });
+      final form = FormGroup({reactiveRadioListTileTestingName: FormControl<bool>(disabled: true)});
 
       // And: a widget that is bind to the form
       await tester.pumpWidget(ReactiveRadioListTileTestingWidget(form: form));
@@ -170,24 +102,13 @@ void main() {
       await tester.pump();
 
       // Then: the radio is enabled
-      final radioType =
-          const Radio<bool>(
-            value: true,
-            groupValue: null,
-            onChanged: null,
-          ).runtimeType;
-
-      final radio = tester.firstWidget<Radio<bool>>(find.byType(radioType));
-      expect(radio.onChanged != null, true);
+      final radio = tester.widget<RadioListTile<bool>>(find.byType(RadioListTile<bool>));
+      expect(radio.enabled, true);
     });
 
-    testWidgets('Call FormControl.focus() request focus on field', (
-      WidgetTester tester,
-    ) async {
+    testWidgets('Call FormControl.focus() request focus on field', (WidgetTester tester) async {
       // Given: A group with a field
-      final form = FormGroup({
-        reactiveRadioListTileTestingName: FormControl<bool>(),
-      });
+      final form = FormGroup({reactiveRadioListTileTestingName: FormControl<bool>()});
 
       // And: a widget that is bind to the form
       await tester.pumpWidget(ReactiveRadioListTileTestingWidget(form: form));
@@ -205,13 +126,9 @@ void main() {
       expect(radioField.focusNode?.hasFocus, true);
     });
 
-    testWidgets('Call FormControl.unfocus() remove focus on field', (
-      WidgetTester tester,
-    ) async {
+    testWidgets('Call FormControl.unfocus() remove focus on field', (WidgetTester tester) async {
       // Given: A group with a field
-      final form = FormGroup({
-        reactiveRadioListTileTestingName: FormControl<bool>(),
-      });
+      final form = FormGroup({reactiveRadioListTileTestingName: FormControl<bool>()});
 
       // And: a widget that is bind to the form
       await tester.pumpWidget(ReactiveRadioListTileTestingWidget(form: form));
@@ -231,13 +148,9 @@ void main() {
       expect(radioField.focusNode?.hasFocus, false);
     });
 
-    testWidgets('Remove focus on an invalid control show error messages', (
-      WidgetTester tester,
-    ) async {
+    testWidgets('Remove focus on an invalid control show error messages', (WidgetTester tester) async {
       // Given: A group with an invalid control
-      final form = FormGroup({
-        reactiveRadioListTileTestingName: FormControl<bool>(),
-      });
+      final form = FormGroup({reactiveRadioListTileTestingName: FormControl<bool>()});
 
       // And: a widget that is bind to the form
       await tester.pumpWidget(ReactiveRadioListTileTestingWidget(form: form));
@@ -253,46 +166,37 @@ void main() {
       await tester.pump();
     });
 
-    testWidgets(
-      'Remove focus, and mark a control as untouched does not show error messages',
-      (WidgetTester tester) async {
-        // Given: A group with an invalid control
-        final form = FormGroup({
-          reactiveRadioListTileTestingName: FormControl<bool>(
-            validators: [Validators.required],
-          ),
-        });
-
-        // And: a widget that is bind to the form
-        await tester.pumpWidget(ReactiveRadioListTileTestingWidget(form: form));
-
-        // And: the field has focused
-        var textField = tester.firstWidget<ListTile>(find.byType(ListTile));
-        textField.focusNode?.requestFocus();
-        await tester.pump();
-        expect(textField.focusNode?.hasFocus, true);
-
-        // When: call FormControl.unfocus(touched: false)
-        form.control(reactiveRadioListTileTestingName).unfocus(touched: false);
-        await tester.pump();
-      },
-    );
-
-    testWidgets('Provide a FocusNode to ReactiveListTile', (
+    testWidgets('Remove focus, and mark a control as untouched does not show error messages', (
       WidgetTester tester,
     ) async {
-      // Given: A group with a field
+      // Given: A group with an invalid control
       final form = FormGroup({
-        reactiveRadioListTileTestingName: FormControl<bool>(),
+        reactiveRadioListTileTestingName: FormControl<bool>(validators: [Validators.required]),
       });
+
+      // And: a widget that is bind to the form
+      await tester.pumpWidget(ReactiveRadioListTileTestingWidget(form: form));
+
+      // And: the field has focused
+      var textField = tester.firstWidget<ListTile>(find.byType(ListTile));
+      textField.focusNode?.requestFocus();
+      await tester.pump();
+      expect(textField.focusNode?.hasFocus, true);
+
+      // When: call FormControl.unfocus(touched: false)
+      form.control(reactiveRadioListTileTestingName).unfocus(touched: false);
+      await tester.pump();
+    });
+
+    testWidgets('Provide a FocusNode to ReactiveListTile', (WidgetTester tester) async {
+      // Given: A group with a field
+      final form = FormGroup({reactiveRadioListTileTestingName: FormControl<bool>()});
 
       // And: a focus node
       final focusNode = FocusNode();
 
       // And: a widget that is bind to the form
-      await tester.pumpWidget(
-        ReactiveRadioListTileTestingWidget(form: form, focusNode: focusNode),
-      );
+      await tester.pumpWidget(ReactiveRadioListTileTestingWidget(form: form, focusNode: focusNode));
 
       // Expect: field has the provided focus node
       final textField = tester.firstWidget<ListTile>(find.byType(ListTile));
@@ -311,9 +215,7 @@ void main() {
         final focusNode = FocusNode();
 
         // And: a widget that is bind to the form
-        await tester.pumpWidget(
-          ReactiveRadioListTileTestingWidget(form: form, focusNode: focusNode),
-        );
+        await tester.pumpWidget(ReactiveRadioListTileTestingWidget(form: form, focusNode: focusNode));
 
         // Expect: field has the provided focus node and is the same of the focus controller
         final textField = tester.firstWidget<ListTile>(find.byType(ListTile));
@@ -321,13 +223,9 @@ void main() {
       },
     );
 
-    testWidgets('ReactiveRadioListTile onChanged callback is called', (
-      WidgetTester tester,
-    ) async {
+    testWidgets('ReactiveRadioListTile onChanged callback is called', (WidgetTester tester) async {
       // Given: a form with and control with default value
-      final form = FormGroup({
-        reactiveRadioListTileTestingName: FormControl<bool>(value: false),
-      });
+      final form = FormGroup({reactiveRadioListTileTestingName: FormControl<bool>(value: false)});
 
       var callbackCalled = false;
       FormControl<bool>? callbackArg;
@@ -343,14 +241,9 @@ void main() {
         ),
       );
 
-      // When: user change switch value
-      final widget =
-          tester
-              .widgetList<Radio<bool>>(find.byType(Radio<bool>))
-              .map((widget) => widget)
-              .toList()
-              .first;
-      widget.onChanged!(true);
+      // When: user change radio value
+      final radioGroup = tester.widget<RadioGroup<bool>>(find.byType(RadioGroup<bool>));
+      radioGroup.onChanged(true);
 
       // Then: onChanged callback is called
       expect(callbackCalled, true);

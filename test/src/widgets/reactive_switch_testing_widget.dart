@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:reactive_forms/reactive_forms.dart';
 
 final reactiveSwitchTestingName = 'switch';
@@ -25,11 +25,7 @@ class ReactiveSwitchTestingWidget extends StatelessWidget {
           formGroup: form,
           child: Column(
             children: <Widget>[
-              ReactiveSwitch(
-                formControlName: reactiveSwitchTestingName,
-                focusNode: focusNode,
-                onChanged: onChanged,
-              ),
+              ReactiveSwitch(formControlName: reactiveSwitchTestingName, focusNode: focusNode, onChanged: onChanged),
               ReactiveSwitch.adaptive(
                 formControlName: reactiveSwitchTestingName,
                 focusNode: focusNode,

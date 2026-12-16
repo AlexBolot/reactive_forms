@@ -4,14 +4,13 @@
 
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:reactive_forms/reactive_forms.dart';
 
 /// Signature for building the widget representing the form field.
 ///
 /// Used by [FormField.builder].
-typedef ReactiveFormFieldBuilder<T, K> =
-    Widget Function(ReactiveFormFieldState<T, K> field);
+typedef ReactiveFormFieldBuilder<T, K> = Widget Function(ReactiveFormFieldState<T, K> field);
 
 /// Signature for customize when to show errors in a widget.
 typedef ShowErrorsFunction<T> = bool Function(FormControl<T> control);
@@ -60,7 +59,7 @@ class ReactiveFormField<ModelDataType, ViewDataType> extends StatefulWidget {
   /// Must provide a [forControlName] or a [formControl] but not both
   /// at the same time.
   ///
-  /// The [builder] arguments are required.
+  /// The [_builder] arguments are required.
   ReactiveFormField({
     super.key,
     this.formControl,
@@ -69,13 +68,11 @@ class ReactiveFormField<ModelDataType, ViewDataType> extends StatefulWidget {
     this.showErrors,
     this.validationMessages,
     this.focusNode,
-    required ReactiveFormFieldBuilder<ModelDataType, ViewDataType> builder,
+    required this._builder,
   }) : assert(
-         (formControlName != null && formControl == null) ||
-             (formControlName == null && formControl != null),
+         (formControlName != null && formControl == null) || (formControlName == null && formControl != null),
          'Must provide a formControlName or a formControl, but not both at the same time.',
-       ),
-       _builder = builder;
+       );
 
   @override
   ReactiveFormFieldState<ModelDataType, ViewDataType> createState() =>
@@ -98,8 +95,7 @@ class ReactiveFormFieldState<ModelDataType, ViewDataType>
   bool get touched => control.touched;
 
   /// Gets the widget control value accessor
-  ControlValueAccessor<ModelDataType, ViewDataType> get valueAccessor =>
-      _valueAccessor;
+  ControlValueAccessor<ModelDataType, ViewDataType> get valueAccessor => _valueAccessor;
 
   /// An object that can be used by a stateful widget to obtain the keyboard
   /// focus.
@@ -114,9 +110,7 @@ class ReactiveFormFieldState<ModelDataType, ViewDataType>
       final errorKey = control.errors.keys.first;
       final validationMessage = _findValidationMessage(errorKey);
 
-      return validationMessage != null
-          ? validationMessage(control.getError(errorKey)!)
-          : errorKey;
+      return validationMessage != null ? validationMessage(control.getError(errorKey)!) : errorKey;
     }
 
     return null;
@@ -152,9 +146,7 @@ class ReactiveFormFieldState<ModelDataType, ViewDataType>
   }
 
   @override
-  void didUpdateWidget(
-    ReactiveFormField<ModelDataType, ViewDataType> oldWidget,
-  ) {
+  void didUpdateWidget(ReactiveFormField<ModelDataType, ViewDataType> oldWidget) {
     if (widget.valueAccessor != null && widget.valueAccessor != valueAccessor) {
       valueAccessor.dispose();
       _valueAccessor = widget.valueAccessor!;
@@ -186,12 +178,8 @@ class ReactiveFormFieldState<ModelDataType, ViewDataType>
   @protected
   @mustCallSuper
   void subscribeControl() {
-    _statusChangesSubscription = control.statusChanged.listen(
-      _onControlStatusChanged,
-    );
-    _touchChangesSubscription = control.touchChanges.listen(
-      _onControlTouchChanged,
-    );
+    _statusChangesSubscription = control.statusChanged.listen(_onControlStatusChanged);
+    _touchChangesSubscription = control.touchChanges.listen(_onControlTouchChanged);
     _subscribeValueAccessor();
   }
 
@@ -260,8 +248,7 @@ class ReactiveFormFieldState<ModelDataType, ViewDataType>
   }
 
   ValidationMessageFunction? _findValidationMessage(String errorKey) {
-    if (widget.validationMessages != null &&
-        widget.validationMessages!.containsKey(errorKey)) {
+    if (widget.validationMessages != null && widget.validationMessages!.containsKey(errorKey)) {
       return widget.validationMessages![errorKey];
     } else {
       final formConfig = ReactiveFormConfig.of(context);
